@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendamento · Estúdio Denise Castilho | Nails Búzios</title>
+<style>
+  :root{
+    --bg:#fdf8f6; --card:#ffffff; --ink:#2b2124; --muted:#8a7672;
+    --gold:#c9a24a; --gold-d:#a8812e; --pink:#d9467f; --pink-l:#fbe4ec;
+    --nude:#f4e6df; --line:#eedcd5; --dark:#111316;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  header{background:var(--dark);color:#fff;text-align:center;padding:40px 20px 34px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto 16px}
+  h1{font:400 30px Georgia,serif;letter-spacing:.5px}
+  .sub{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:4px;margin-top:4px}
+  .bio{list-style:none;margin:18px auto 0;font-size:15px;color:#e8dcd8;display:inline-block;text-align:left}
+  .bio li{margin:3px 0}
+  .ig{display:inline-block;margin-top:16px;color:var(--gold);text-decoration:none;font-size:14px;border:1px solid var(--gold);
+      padding:6px 16px;border-radius:30px}
+  .cta{display:inline-block;margin:18px 0 0 8px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;
+       padding:7px 18px;border-radius:30px;font-size:14px}
+
+  main{max-width:760px;margin:0 auto;padding:0 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px;scroll-margin-top:64px}
+  h2{font:400 21px Georgia,serif;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+  .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font:600 13px Arial;
+     display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+  @media(max-width:560px){.galeria{grid-template-columns:repeat(3,1fr)}}
+
+  .cat{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);margin:16px 0 8px;font-weight:600}
+  .cat:first-of-type{margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .opt{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:#fff;text-align:left;
+       font:inherit;color:inherit;transition:.15s}
+  .opt:hover:not(:disabled){border-color:var(--pink)}
+  .opt.sel{border-color:var(--pink);background:var(--pink-l)}
+  .opt b{display:block;font-size:15px}
+  .opt small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .opt .preco{font-size:13px;color:var(--pink);font-weight:600;margin-top:4px;display:block}
+
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .day{min-width:64px;text-align:center;padding:10px 6px}
+  .day b{font-size:20px}
+  .day span{font-size:12px;color:var(--muted)}
+  .opt:disabled{opacity:.35;cursor:not-allowed}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:14px}
+  .time{text-align:center;padding:10px}
+
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+  input:focus,textarea:focus{outline:none;border-color:var(--pink)}
+  .resumo{background:var(--nude);border-radius:12px;padding:14px;font-size:14px;margin-top:14px}
+  .btn{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;
+       background:#25a35a;color:#fff;font:600 16px Arial;cursor:pointer}
+  .btn:disabled{background:#cfc4c1;cursor:not-allowed}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+
+  .local{display:flex;gap:14px;align-items:center}
+  .local img{width:80px;height:107px;object-fit:cover;border-radius:10px}
+  footer{background:var(--dark);color:#bfb3af;text-align:center;font-size:13px;padding:24px 24px 110px}
+
+  /* status + como chegar (inspirado em Fresha/Booksy) */
+  .status{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:13px;padding:5px 12px;border-radius:30px;
+          background:rgba(255,255,255,.08);color:#e8dcd8}
+  .status i{width:8px;height:8px;border-radius:50%;background:#9a8c88;display:inline-block}
+  .status.aberto i{background:#3ccf7a;box-shadow:0 0 0 3px rgba(60,207,122,.25)}
+  .mapa{color:#e8dcd8;font-size:13px;margin-left:10px}
+
+  /* barra de etapas */
+  .etapas{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:12px 0 10px;margin-top:6px}
+  .etapas a{flex:1;text-align:center;text-decoration:none;font-size:12.5px;color:var(--muted);padding-top:8px;border-top:3px solid var(--line)}
+  .etapas a.feito{color:var(--ink);border-color:var(--gold)}
+  .etapas a.atual{color:var(--pink);border-color:var(--pink);font-weight:600}
+
+  /* filtros de categoria */
+  .chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:30px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;color:var(--ink)}
+  .chip.on{background:var(--dark);border-color:var(--dark);color:#fff}
+
+  /* card de serviço com botão + */
+  .serv{display:flex;gap:12px;align-items:flex-start;width:100%}
+  .serv .txt{flex:1}
+  .add{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;
+       font-size:20px;line-height:1;color:var(--ink);background:#fff;transition:.15s}
+  .opt.sel .add{background:var(--pink);border-color:var(--pink);color:#fff}
+
+  .day small{display:block;font-size:11px;font-weight:600;color:var(--pink);height:15px}
+  .periodo{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-d);font-weight:600;margin:16px 0 8px}
+  .times{margin-top:0}
+
+  /* barra fixa de resumo + ação (padrão Fresha) */
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;border-top:1px solid var(--line);
+         box-shadow:0 -6px 20px rgba(43,33,36,.08);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .barra .in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+  .barra .info{flex:1;min-width:0;font-size:13px;color:var(--muted);line-height:1.35}
+  .barra .info b{display:block;color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .barra .btn{width:auto;margin:0;padding:13px 20px;font-size:15px;background:var(--dark);white-space:nowrap}
+  .barra .btn.zap{background:#25a35a}
+  .opt:focus-visible,.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  footer b{color:var(--gold);font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="img/logo.jpg" alt="Estúdio Denise Castilho">
+  <h1>Denise Castilho</h1>
+  <div class="sub">Nail Designer · Búzios</div>
+  <ul class="bio">
+    <li>💅 Especialista em unhas</li>
+    <li>🦶 SPA e massagem podal</li>
+    <li>📍 Cem Braças, Búzios</li>
+  </ul><br>
+  <a class="ig" href="https://www.instagram.com/denysecastilhonaildesigner" target="_blank" rel="noopener">@denysecastilhonaildesigner</a>
+  <a class="cta" href="#agendar">Agendar horário</a><br>
+  <span class="status" id="status"><i></i><span></span></span>
+  <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Cem+Bra%C3%A7as%2C+Arma%C3%A7%C3%A3o+dos+B%C3%BAzios+RJ" target="_blank" rel="noopener">Como chegar ›</a>
+</header>
+
+<main>
+  <section>
+    <h2>Trabalhos recentes</h2>
+    <div class="galeria">
+      <img src="img/g1.jpg" alt="Unhas com francesinha dourada">
+      <img src="img/g2.jpg" alt="Unhas marsala com degradê">
+      <img src="img/g3.jpg" alt="Unhas nude com pedrarias">
+      <img src="img/g4.jpg" alt="Francesinha rosa com detalhes">
+      <img src="img/g5.jpg" alt="Francesinha preta com corações">
+      <img src="img/g6.jpg" alt="Postiça longa branca">
+      <img src="img/g7.jpg" alt="Pés com esmaltação branca">
+      <img src="img/g8.jpg" alt="Unhas vermelhas com nail art">
+      <img src="img/g9.jpg" alt="Unhas brancas com flores">
+    </div>
+  </section>
+
+  <nav class="etapas" id="agendar" aria-label="Etapas do agendamento">
+    <a href="#passo1" id="e1">1. Serviços</a><a href="#passo2" id="e2">2. Horário</a><a href="#passo3" id="e3">3. Seus dados</a>
+  </nav>
+
+  <section id="passo1">
+    <h2><span class="n">1</span>Escolha os serviços</h2>
+    <div class="chips" id="chips" role="tablist"></div>
+    <div id="servicos"></div>
+    <p class="hint">Pode escolher mais de um (ex.: mão + pé).</p>
+  </section>
+
+  <section id="passo2">
+    <h2><span class="n">2</span>Escolha o dia e o horário</h2>
+    <div class="days" id="dias"></div>
+    <div id="horas"></div>
+    <p class="hint" id="horaHint">Selecione um dia para ver os horários.</p>
+  </section>
+
+  <section id="passo3">
+    <h2><span class="n">3</span>Seus dados</h2>
+    <label for="nome">Nome</label>
+    <input id="nome" placeholder="Seu nome completo" autocomplete="name">
+    <label for="tel">WhatsApp</label>
+    <input id="tel" placeholder="(22) 00000-0000" inputmode="tel" autocomplete="tel">
+    <label for="obs">Observações (opcional)</label>
+    <textarea id="obs" rows="2" placeholder="Ex.: quero francesinha, tenho foto de referência..."></textarea>
+    <p class="hint">O pedido abre no WhatsApp. O horário fica garantido depois da confirmação da Denise.</p>
+  </section>
+
+  <section>
+    <div class="local">
+      <img src="img/logo-dourado.jpg" alt="Logo Denise Castilho Nail Designer">
+      <div>
+        <h2 style="margin-bottom:4px">Estúdio Denise Castilho</h2>
+        <div style="color:var(--muted);font-size:14px">Cem Braças · Armação dos Búzios – RJ<br>Segunda a sábado, das 8h às 18h · com hora marcada</div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="barra" role="region" aria-label="Resumo do agendamento">
+  <div class="in">
+    <div class="info" id="resumo" aria-live="polite"><b>Nenhum serviço escolhido</b>Seg a sáb · 8h às 18h</div>
+    <button class="btn" id="enviar">Escolher serviço</button>
+  </div>
+</div>
+<footer><b>Denise Castilho</b> · Nails Búzios<br>“As unhas são acessórios que nunca saem de moda.”</footer>
+
+<script>
+/* ================== CONFIGURAÇÃO: edite aqui ================== */
+const CONFIG = {
+  whatsapp: "5522999602240",            // 55 + DDD + número, só dígitos
+  diasAbertos: [1,2,3,4,5,6],            // 0=dom 1=seg ... 6=sáb
+  horarios: ["08:00","09:30","11:00","13:30","15:00","16:30"],
+  diasAFrente: 21,
+  servicos: [
+    { cat:"Mãos", nome:"Manicure",                 desc:"Cutilagem + esmaltação",             preco:"Consulte" },
+    { cat:"Mãos", nome:"Esmaltação em gel",        desc:"Brilho e duração de semanas",         preco:"Consulte" },
+    { cat:"Mãos", nome:"Alongamento / Postiça realista", desc:"Formato e tamanho à sua escolha", preco:"Consulte" },
+    { cat:"Mãos", nome:"Manutenção",               desc:"Manutenção do alongamento",           preco:"Consulte" },
+    { cat:"Mãos", nome:"Nail art",                 desc:"Francesinha, pedrarias, desenhos",    preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"Pedicure",            desc:"Cutilagem + esmaltação",              preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"Mão e pé",            desc:"Manicure + pedicure",                 preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"SPA dos pés",         desc:"Relaxamento + massagem podal",        preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"Plástica nos pés",    desc:"Emoliente, remoção de calosidades, esfoliação, hidratação, massagem podal + cutilagem e esmaltação", preco:"Consulte" },
+  ]
+};
+/* ============================================================== */
+
+const st = { servicos:[], dia:null, hora:null, filtro:"Todos" };
+const $ = id => document.getElementById(id);
+const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
+const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const ABRE=8, FECHA=18;
+
+function selecionar(scope, el){
+  scope.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+  el.classList.add("sel");
+}
+
+/* --- aberto agora / fechado --- */
+(function(){
+  const agora=new Date(), d=agora.getDay(), h=agora.getHours()+agora.getMinutes()/60;
+  const aberto=CONFIG.diasAbertos.includes(d)&&h>=ABRE&&h<FECHA;
+  let txt;
+  if(aberto) txt=`Aberto agora · fecha às ${FECHA}h`;
+  else{
+    let i=0, dd; do{ i++; dd=(d+i)%7; }while(!CONFIG.diasAbertos.includes(dd)&&i<7);
+    const hojeAinda=CONFIG.diasAbertos.includes(d)&&h<ABRE;
+    txt=`Fechado · abre ${hojeAinda?"hoje":(i===1?"amanhã":semana[dd])} às ${ABRE}h`;
+  }
+  $("status").classList.toggle("aberto",aberto);
+  $("status").lastElementChild.textContent=txt;
+})();
+
+/* --- serviços: filtros + seleção múltipla --- */
+const boxServ=$("servicos");
+const cats=["Todos",...new Set(CONFIG.servicos.map(s=>s.cat))];
+cats.forEach(c=>{
+  const b=document.createElement("button");
+  b.className="chip"+(c==="Todos"?" on":""); b.textContent=c; b.setAttribute("role","tab");
+  b.onclick=()=>{st.filtro=c;$("chips").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));desenharServicos();};
+  $("chips").appendChild(b);
+});
+function desenharServicos(){
+  boxServ.innerHTML="";
+  cats.filter(c=>c!=="Todos"&&(st.filtro==="Todos"||st.filtro===c)).forEach(cat=>{
+    const t=document.createElement("div"); t.className="cat"; t.textContent=cat; boxServ.appendChild(t);
+    const g=document.createElement("div"); g.className="grid"; boxServ.appendChild(g);
+    CONFIG.servicos.filter(s=>s.cat===cat).forEach(s=>{
+      const b=document.createElement("button");
+      const on=st.servicos.includes(s);
+      b.className="opt"+(on?" sel":"");
+      b.setAttribute("aria-pressed",on);
+      b.innerHTML=`<span class="serv"><span class="txt"><b>${s.nome}</b><small>${s.desc}</small><span class="preco">${s.preco}</span></span><span class="add" aria-hidden="true">${on?"✓":"+"}</span></span>`;
+      b.onclick=()=>{
+        const i=st.servicos.indexOf(s);
+        if(i>=0) st.servicos.splice(i,1); else st.servicos.push(s);
+        desenharServicos(); atualizar();
+      };
+      g.appendChild(b);
+    });
+  });
+}
+desenharServicos();
+
+/* --- dias com "Hoje"/"Amanhã" --- */
+const hoje=new Date(); hoje.setHours(0,0,0,0);
+for(let i=0;i<CONFIG.diasAFrente;i++){
+  const d=new Date(hoje); d.setDate(hoje.getDate()+i);
+  const b=document.createElement("button");
+  b.className="opt day";
+  const rot=i===0?"Hoje":(i===1?"Amanhã":"");
+  b.innerHTML=`<small>${rot}</small><span>${semana[d.getDay()]}</span><b>${d.getDate()}</b><span>${meses[d.getMonth()]}</span>`;
+  b.disabled=!CONFIG.diasAbertos.includes(d.getDay());
+  b.onclick=()=>{st.dia=d;st.hora=null;selecionar($("dias"),b);mostrarHoras();atualizar();};
+  $("dias").appendChild(b);
+}
+
+/* --- horários agrupados em manhã / tarde --- */
+function mostrarHoras(){
+  const box=$("horas"); box.innerHTML="";
+  const agora=new Date(); let livres=0;
+  [["Manhã",h=>h<12],["Tarde",h=>h>=12]].forEach(([nome,f])=>{
+    const lista=CONFIG.horarios.filter(h=>f(+h.split(":")[0]));
+    if(!lista.length) return;
+    const t=document.createElement("div"); t.className="periodo"; t.textContent=nome; box.appendChild(t);
+    const g=document.createElement("div"); g.className="times"; box.appendChild(g);
+    lista.forEach(h=>{
+      const [hh,mm]=h.split(":").map(Number);
+      const dt=new Date(st.dia); dt.setHours(hh,mm);
+      const b=document.createElement("button");
+      b.className="opt time"; b.textContent=h;
+      b.disabled=dt<=agora; if(!b.disabled) livres++;
+      b.onclick=()=>{st.hora=h;box.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");atualizar();};
+      g.appendChild(b);
+    });
+  });
+  $("horaHint").textContent=livres?"Horários sujeitos a confirmação.":"Não há mais horários neste dia. Escolha outro dia.";
+}
+
+function dataTxt(d){return `${semana[d.getDay()]}, ${d.getDate()} de ${meses[d.getMonth()]}`;}
+const nomes=()=>st.servicos.map(s=>s.nome).join(" + ");
+const dadosOk=()=>$("nome").value.trim()&&$("tel").value.replace(/\D/g,"").length>=10;
+
+/* --- barra fixa: resumo + próxima ação --- */
+function atualizar(){
+  const p1=st.servicos.length>0, p2=!!(st.dia&&st.hora), p3=!!dadosOk();
+  const linha1=p1?nomes():"Nenhum serviço escolhido";
+  const linha2=st.dia?dataTxt(st.dia)+(st.hora?` às ${st.hora}`:" · escolha o horário"):"Seg a sáb · 8h às 18h";
+  $("resumo").innerHTML=`<b></b>${linha2}`; $("resumo").firstChild.textContent=linha1;
+  const passo=!p1?1:!p2?2:!p3?3:4;
+  ["e1","e2","e3"].forEach((id,i)=>{$(id).className=(i+1<passo?"feito":"")+(i+1===passo?" atual":"");});
+  const btn=$("enviar");
+  btn.textContent=["","Escolher serviço","Escolher horário","Informar dados","Confirmar pelo WhatsApp"][passo];
+  btn.classList.toggle("zap",passo===4);
+  btn.dataset.passo=passo;
+}
+["nome","tel"].forEach(id=>$(id).addEventListener("input",atualizar));
+
+$("enviar").onclick=()=>{
+  const passo=+$("enviar").dataset.passo;
+  if(passo<4){
+    $("passo"+passo).scrollIntoView({behavior:"smooth",block:"start"});
+    if(passo===3) setTimeout(()=>$($("nome").value.trim()?"tel":"nome").focus({preventScroll:true}),400);
+    return;
+  }
+  const obs=$("obs").value.trim();
+  const msg=`Olá, Denise! Gostaria de agendar:\n\n`+
+    `💅 Serviço${st.servicos.length>1?"s":""}: ${nomes()}\n📅 Dia: ${dataTxt(st.dia)}\n⏰ Horário: ${st.hora}\n`+
+    `👤 Nome: ${$("nome").value.trim()}\n📱 WhatsApp: ${$("tel").value.trim()}`+
+    (obs?`\n📝 Obs.: ${obs}`:"");
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+atualizar();
+</script>
+</body>
+</html>
