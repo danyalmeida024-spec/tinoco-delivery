@@ -3,61 +3,106 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agendamento · Denyse Castilho Nail Designer</title>
+<title>Agendamento · Estúdio Denise Castilho | Nails Búzios</title>
 <style>
   :root{
-    --bg:#fbf6f3; --card:#ffffff; --ink:#3b2a2a; --muted:#8a7470;
-    --rose:#c98b8b; --rose-d:#a86a6a; --nude:#f1e2dc; --line:#ead9d3;
+    --bg:#fdf8f6; --card:#ffffff; --ink:#2b2124; --muted:#8a7672;
+    --gold:#c9a24a; --gold-d:#a8812e; --pink:#d9467f; --pink-l:#fbe4ec;
+    --nude:#f4e6df; --line:#eedcd5; --dark:#111316;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  header{text-align:center;padding:48px 20px 28px;background:linear-gradient(180deg,var(--nude),var(--bg))}
-  .logo{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:var(--rose);color:#fff;
-        display:flex;align-items:center;justify-content:center;font:600 30px Georgia,serif;letter-spacing:1px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  header{background:var(--dark);color:#fff;text-align:center;padding:40px 20px 34px;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);display:block;margin:0 auto 16px}
   h1{font:400 30px Georgia,serif;letter-spacing:.5px}
-  .sub{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:3px;margin-top:4px}
-  .ig{display:inline-block;margin-top:12px;color:var(--rose-d);text-decoration:none;font-size:14px}
-  main{max-width:720px;margin:0 auto;padding:0 16px 60px}
+  .sub{color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:4px;margin-top:4px}
+  .bio{list-style:none;margin:18px auto 0;font-size:15px;color:#e8dcd8;display:inline-block;text-align:left}
+  .bio li{margin:3px 0}
+  .ig{display:inline-block;margin-top:16px;color:var(--gold);text-decoration:none;font-size:14px;border:1px solid var(--gold);
+      padding:6px 16px;border-radius:30px}
+  .cta{display:inline-block;margin:18px 0 0 8px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;
+       padding:7px 18px;border-radius:30px;font-size:14px}
+
+  main{max-width:760px;margin:0 auto;padding:0 16px 60px}
   section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
-  h2{font:400 20px Georgia,serif;margin-bottom:14px;display:flex;gap:10px;align-items:center}
-  .n{width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font:600 13px Arial;
-     display:inline-flex;align-items:center;justify-content:center}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-  .opt{border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff;text-align:left;
+  h2{font:400 21px Georgia,serif;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+  .n{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font:600 13px Arial;
+     display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+  .galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .galeria img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+  @media(max-width:560px){.galeria{grid-template-columns:repeat(3,1fr)}}
+
+  .cat{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-d);margin:16px 0 8px;font-weight:600}
+  .cat:first-of-type{margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .opt{border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:#fff;text-align:left;
        font:inherit;color:inherit;transition:.15s}
-  .opt:hover{border-color:var(--rose)}
-  .opt.sel{border-color:var(--rose-d);background:var(--nude)}
+  .opt:hover:not(:disabled){border-color:var(--pink)}
+  .opt.sel{border-color:var(--pink);background:var(--pink-l)}
   .opt b{display:block;font-size:15px}
-  .opt span{font-size:13px;color:var(--muted)}
+  .opt small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .opt .preco{font-size:13px;color:var(--pink);font-weight:600;margin-top:4px;display:block}
+
   .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
   .day{min-width:64px;text-align:center;padding:10px 6px}
   .day b{font-size:20px}
-  .day:disabled{opacity:.35;cursor:not-allowed}
-  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:14px}
+  .day span{font-size:12px;color:var(--muted)}
+  .opt:disabled{opacity:.35;cursor:not-allowed}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:14px}
   .time{text-align:center;padding:10px}
+
   label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
   input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-  input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+  input:focus,textarea:focus{outline:none;border-color:var(--pink)}
   .resumo{background:var(--nude);border-radius:12px;padding:14px;font-size:14px;margin-top:14px}
-  .btn{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;background:var(--rose-d);
-       color:#fff;font:600 16px Arial;cursor:pointer}
-  .btn:disabled{background:#d8c3bf;cursor:not-allowed}
+  .btn{display:flex;gap:8px;align-items:center;justify-content:center;width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;
+       background:#25a35a;color:#fff;font:600 16px Arial;cursor:pointer}
+  .btn:disabled{background:#cfc4c1;cursor:not-allowed}
   .hint{font-size:13px;color:var(--muted);margin-top:8px}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+
+  .local{display:flex;gap:14px;align-items:center}
+  .local img{width:80px;height:107px;object-fit:cover;border-radius:10px}
+  footer{background:var(--dark);color:#bfb3af;text-align:center;font-size:13px;padding:24px}
+  footer b{color:var(--gold);font-weight:400}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">DC</div>
-  <h1>Denyse Castilho</h1>
-  <div class="sub">Nail Designer</div>
+  <img class="logo" src="img/logo.jpg" alt="Estúdio Denise Castilho">
+  <h1>Denise Castilho</h1>
+  <div class="sub">Nail Designer · Búzios</div>
+  <ul class="bio">
+    <li>💅 Especialista em unhas</li>
+    <li>🦶 SPA e massagem podal</li>
+    <li>📍 Cem Braças, Búzios</li>
+  </ul><br>
   <a class="ig" href="https://www.instagram.com/denysecastilhonaildesigner" target="_blank" rel="noopener">@denysecastilhonaildesigner</a>
+  <a class="cta" href="#agendar">Agendar horário</a>
 </header>
 
 <main>
   <section>
+    <h2>Trabalhos recentes</h2>
+    <div class="galeria">
+      <img src="img/g1.jpg" alt="Unhas com francesinha dourada">
+      <img src="img/g2.jpg" alt="Unhas marsala com degradê">
+      <img src="img/g3.jpg" alt="Unhas nude com pedrarias">
+      <img src="img/g4.jpg" alt="Francesinha rosa com detalhes">
+      <img src="img/g5.jpg" alt="Francesinha preta com corações">
+      <img src="img/g6.jpg" alt="Postiça longa branca">
+      <img src="img/g7.jpg" alt="Pés com esmaltação branca">
+      <img src="img/g8.jpg" alt="Unhas vermelhas com nail art">
+      <img src="img/g9.jpg" alt="Unhas brancas com flores">
+    </div>
+  </section>
+
+  <section id="agendar">
     <h2><span class="n">1</span>Escolha o serviço</h2>
-    <div class="grid" id="servicos"></div>
+    <div id="servicos"></div>
   </section>
 
   <section>
@@ -70,52 +115,70 @@
   <section>
     <h2><span class="n">3</span>Seus dados</h2>
     <label for="nome">Nome</label>
-    <input id="nome" placeholder="Seu nome completo">
+    <input id="nome" placeholder="Seu nome completo" autocomplete="name">
     <label for="tel">WhatsApp</label>
-    <input id="tel" placeholder="(00) 00000-0000" inputmode="tel">
+    <input id="tel" placeholder="(22) 00000-0000" inputmode="tel" autocomplete="tel">
     <label for="obs">Observações (opcional)</label>
-    <textarea id="obs" rows="2" placeholder="Ex.: quero uma cor nude, tenho foto de referência..."></textarea>
+    <textarea id="obs" rows="2" placeholder="Ex.: quero francesinha, tenho foto de referência..."></textarea>
     <div class="resumo" id="resumo">Preencha as etapas acima.</div>
     <button class="btn" id="enviar" disabled>Confirmar pelo WhatsApp</button>
-    <p class="hint">Seu pedido abre no WhatsApp. O horário só está garantido depois que a Denyse confirmar.</p>
+    <p class="hint">O pedido abre no WhatsApp. O horário fica garantido depois da confirmação da Denise.</p>
+  </section>
+
+  <section>
+    <div class="local">
+      <img src="img/logo-dourado.jpg" alt="Logo Denise Castilho Nail Designer">
+      <div>
+        <h2 style="margin-bottom:4px">Estúdio Denise Castilho</h2>
+        <div style="color:var(--muted);font-size:14px">Cem Braças · Armação dos Búzios – RJ<br>Atendimento com hora marcada</div>
+      </div>
+    </div>
   </section>
 </main>
-<footer>Denyse Castilho · Nail Designer</footer>
+<footer><b>Denise Castilho</b> · Nails Búzios<br>“As unhas são acessórios que nunca saem de moda.”</footer>
 
 <script>
-/* ======== CONFIGURAÇÃO: edite aqui ======== */
+/* ================== CONFIGURAÇÃO: edite aqui ================== */
 const CONFIG = {
-  whatsapp: "5500000000000",           // DDI + DDD + número, só dígitos
-  diasAbertos: [2,3,4,5,6],             // 0=dom 1=seg ... 6=sáb
-  horarios: ["09:00","10:30","13:00","14:30","16:00","17:30"],
+  whatsapp: "5522000000000",            // 55 + DDD + número, só dígitos  ← TROCAR
+  diasAbertos: [1,2,3,4,5,6],            // 0=dom 1=seg ... 6=sáb
+  horarios: ["08:00","09:30","11:00","13:30","15:00","16:30","18:00"],
   diasAFrente: 21,
   servicos: [
-    { nome:"Alongamento em gel",      duracao:"2h30", preco:"R$ 000" },
-    { nome:"Manutenção do alongamento", duracao:"2h", preco:"R$ 000" },
-    { nome:"Banho de gel",            duracao:"1h30", preco:"R$ 000" },
-    { nome:"Esmaltação em gel",       duracao:"1h",   preco:"R$ 000" },
-    { nome:"Manicure tradicional",    duracao:"45min",preco:"R$ 000" },
-    { nome:"Nail art (adicional)",    duracao:"+30min",preco:"a partir de R$ 00" },
+    { cat:"Mãos", nome:"Manicure",                 desc:"Cutilagem + esmaltação",             preco:"Consulte" },
+    { cat:"Mãos", nome:"Esmaltação em gel",        desc:"Brilho e duração de semanas",         preco:"Consulte" },
+    { cat:"Mãos", nome:"Alongamento / Postiça realista", desc:"Formato e tamanho à sua escolha", preco:"Consulte" },
+    { cat:"Mãos", nome:"Manutenção",               desc:"Manutenção do alongamento",           preco:"Consulte" },
+    { cat:"Mãos", nome:"Nail art",                 desc:"Francesinha, pedrarias, desenhos",    preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"Pedicure",            desc:"Cutilagem + esmaltação",              preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"Mão e pé",            desc:"Manicure + pedicure",                 preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"SPA dos pés",         desc:"Relaxamento + massagem podal",        preco:"Consulte" },
+    { cat:"Pés & SPA", nome:"Plástica nos pés",    desc:"Emoliente, remoção de calosidades, esfoliação, hidratação, massagem podal + cutilagem e esmaltação", preco:"Consulte" },
   ]
 };
-/* ========================================== */
+/* ============================================================== */
 
 const st = { servico:null, dia:null, hora:null };
 const $ = id => document.getElementById(id);
 const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
 const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
 
-function selecionar(container, el){
-  container.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+function selecionar(scope, el){
+  scope.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
   el.classList.add("sel");
 }
 
-CONFIG.servicos.forEach(s=>{
-  const b=document.createElement("button");
-  b.className="opt";
-  b.innerHTML=`<b>${s.nome}</b><span>${s.duracao} · ${s.preco}</span>`;
-  b.onclick=()=>{st.servico=s;selecionar($("servicos"),b);atualizar();};
-  $("servicos").appendChild(b);
+const boxServ=$("servicos");
+[...new Set(CONFIG.servicos.map(s=>s.cat))].forEach(cat=>{
+  const t=document.createElement("div"); t.className="cat"; t.textContent=cat; boxServ.appendChild(t);
+  const g=document.createElement("div"); g.className="grid"; boxServ.appendChild(g);
+  CONFIG.servicos.filter(s=>s.cat===cat).forEach(s=>{
+    const b=document.createElement("button");
+    b.className="opt";
+    b.innerHTML=`<b>${s.nome}</b><small>${s.desc}</small><span class="preco">${s.preco}</span>`;
+    b.onclick=()=>{st.servico=s;selecionar(boxServ,b);atualizar();};
+    g.appendChild(b);
+  });
 });
 
 const hoje=new Date(); hoje.setHours(0,0,0,0);
@@ -149,7 +212,7 @@ function dataTxt(d){return `${semana[d.getDay()]}, ${d.getDate()} de ${meses[d.g
 function atualizar(){
   const nome=$("nome").value.trim(), tel=$("tel").value.trim();
   const partes=[];
-  if(st.servico) partes.push(`<b>${st.servico.nome}</b> (${st.servico.preco})`);
+  if(st.servico) partes.push(`<b>${st.servico.nome}</b> · ${st.servico.preco}`);
   if(st.dia) partes.push(dataTxt(st.dia)+(st.hora?` às <b>${st.hora}</b>`:""));
   $("resumo").innerHTML=partes.length?partes.join("<br>"):"Preencha as etapas acima.";
   $("enviar").disabled=!(st.servico&&st.dia&&st.hora&&nome&&tel.replace(/\D/g,"").length>=10);
@@ -158,7 +221,7 @@ function atualizar(){
 
 $("enviar").onclick=()=>{
   const obs=$("obs").value.trim();
-  const msg=`Olá, Denyse! Gostaria de agendar:\n\n`+
+  const msg=`Olá, Denise! Gostaria de agendar:\n\n`+
     `💅 Serviço: ${st.servico.nome}\n📅 Dia: ${dataTxt(st.dia)}\n⏰ Horário: ${st.hora}\n`+
     `👤 Nome: ${$("nome").value.trim()}\n📱 WhatsApp: ${$("tel").value.trim()}`+
     (obs?`\n📝 Obs.: ${obs}`:"");
