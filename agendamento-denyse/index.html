@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendamento · Denyse Castilho Nail Designer</title>
+<style>
+  :root{
+    --bg:#fbf6f3; --card:#ffffff; --ink:#3b2a2a; --muted:#8a7470;
+    --rose:#c98b8b; --rose-d:#a86a6a; --nude:#f1e2dc; --line:#ead9d3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  header{text-align:center;padding:48px 20px 28px;background:linear-gradient(180deg,var(--nude),var(--bg))}
+  .logo{width:84px;height:84px;border-radius:50%;margin:0 auto 14px;background:var(--rose);color:#fff;
+        display:flex;align-items:center;justify-content:center;font:600 30px Georgia,serif;letter-spacing:1px}
+  h1{font:400 30px Georgia,serif;letter-spacing:.5px}
+  .sub{color:var(--muted);font-size:14px;text-transform:uppercase;letter-spacing:3px;margin-top:4px}
+  .ig{display:inline-block;margin-top:12px;color:var(--rose-d);text-decoration:none;font-size:14px}
+  main{max-width:720px;margin:0 auto;padding:0 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:18px}
+  h2{font:400 20px Georgia,serif;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+  .n{width:26px;height:26px;border-radius:50%;background:var(--rose);color:#fff;font:600 13px Arial;
+     display:inline-flex;align-items:center;justify-content:center}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .opt{border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff;text-align:left;
+       font:inherit;color:inherit;transition:.15s}
+  .opt:hover{border-color:var(--rose)}
+  .opt.sel{border-color:var(--rose-d);background:var(--nude)}
+  .opt b{display:block;font-size:15px}
+  .opt span{font-size:13px;color:var(--muted)}
+  .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+  .day{min-width:64px;text-align:center;padding:10px 6px}
+  .day b{font-size:20px}
+  .day:disabled{opacity:.35;cursor:not-allowed}
+  .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;margin-top:14px}
+  .time{text-align:center;padding:10px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+  input:focus,textarea:focus{outline:none;border-color:var(--rose)}
+  .resumo{background:var(--nude);border-radius:12px;padding:14px;font-size:14px;margin-top:14px}
+  .btn{display:block;width:100%;margin-top:16px;padding:16px;border:0;border-radius:14px;background:var(--rose-d);
+       color:#fff;font:600 16px Arial;cursor:pointer}
+  .btn:disabled{background:#d8c3bf;cursor:not-allowed}
+  .hint{font-size:13px;color:var(--muted);margin-top:8px}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DC</div>
+  <h1>Denyse Castilho</h1>
+  <div class="sub">Nail Designer</div>
+  <a class="ig" href="https://www.instagram.com/denysecastilhonaildesigner" target="_blank" rel="noopener">@denysecastilhonaildesigner</a>
+</header>
+
+<main>
+  <section>
+    <h2><span class="n">1</span>Escolha o serviço</h2>
+    <div class="grid" id="servicos"></div>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Escolha o dia e o horário</h2>
+    <div class="days" id="dias"></div>
+    <div class="times" id="horas"></div>
+    <p class="hint" id="horaHint">Selecione um dia para ver os horários.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Seus dados</h2>
+    <label for="nome">Nome</label>
+    <input id="nome" placeholder="Seu nome completo">
+    <label for="tel">WhatsApp</label>
+    <input id="tel" placeholder="(00) 00000-0000" inputmode="tel">
+    <label for="obs">Observações (opcional)</label>
+    <textarea id="obs" rows="2" placeholder="Ex.: quero uma cor nude, tenho foto de referência..."></textarea>
+    <div class="resumo" id="resumo">Preencha as etapas acima.</div>
+    <button class="btn" id="enviar" disabled>Confirmar pelo WhatsApp</button>
+    <p class="hint">Seu pedido abre no WhatsApp. O horário só está garantido depois que a Denyse confirmar.</p>
+  </section>
+</main>
+<footer>Denyse Castilho · Nail Designer</footer>
+
+<script>
+/* ======== CONFIGURAÇÃO: edite aqui ======== */
+const CONFIG = {
+  whatsapp: "5500000000000",           // DDI + DDD + número, só dígitos
+  diasAbertos: [2,3,4,5,6],             // 0=dom 1=seg ... 6=sáb
+  horarios: ["09:00","10:30","13:00","14:30","16:00","17:30"],
+  diasAFrente: 21,
+  servicos: [
+    { nome:"Alongamento em gel",      duracao:"2h30", preco:"R$ 000" },
+    { nome:"Manutenção do alongamento", duracao:"2h", preco:"R$ 000" },
+    { nome:"Banho de gel",            duracao:"1h30", preco:"R$ 000" },
+    { nome:"Esmaltação em gel",       duracao:"1h",   preco:"R$ 000" },
+    { nome:"Manicure tradicional",    duracao:"45min",preco:"R$ 000" },
+    { nome:"Nail art (adicional)",    duracao:"+30min",preco:"a partir de R$ 00" },
+  ]
+};
+/* ========================================== */
+
+const st = { servico:null, dia:null, hora:null };
+const $ = id => document.getElementById(id);
+const semana = ["dom","seg","ter","qua","qui","sex","sáb"];
+const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+function selecionar(container, el){
+  container.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));
+  el.classList.add("sel");
+}
+
+CONFIG.servicos.forEach(s=>{
+  const b=document.createElement("button");
+  b.className="opt";
+  b.innerHTML=`<b>${s.nome}</b><span>${s.duracao} · ${s.preco}</span>`;
+  b.onclick=()=>{st.servico=s;selecionar($("servicos"),b);atualizar();};
+  $("servicos").appendChild(b);
+});
+
+const hoje=new Date(); hoje.setHours(0,0,0,0);
+for(let i=0;i<CONFIG.diasAFrente;i++){
+  const d=new Date(hoje); d.setDate(hoje.getDate()+i);
+  const b=document.createElement("button");
+  b.className="opt day";
+  b.innerHTML=`<span>${semana[d.getDay()]}</span><b>${d.getDate()}</b><span>${meses[d.getMonth()]}</span>`;
+  b.disabled=!CONFIG.diasAbertos.includes(d.getDay());
+  b.onclick=()=>{st.dia=d;st.hora=null;selecionar($("dias"),b);mostrarHoras();atualizar();};
+  $("dias").appendChild(b);
+}
+
+function mostrarHoras(){
+  const box=$("horas"); box.innerHTML="";
+  const agora=new Date();
+  CONFIG.horarios.forEach(h=>{
+    const [hh,mm]=h.split(":").map(Number);
+    const dt=new Date(st.dia); dt.setHours(hh,mm);
+    const b=document.createElement("button");
+    b.className="opt time"; b.textContent=h;
+    b.disabled=dt<=agora;
+    b.onclick=()=>{st.hora=h;selecionar(box,b);atualizar();};
+    box.appendChild(b);
+  });
+  $("horaHint").textContent="Horários sujeitos a confirmação.";
+}
+
+function dataTxt(d){return `${semana[d.getDay()]}, ${d.getDate()} de ${meses[d.getMonth()]}`;}
+
+function atualizar(){
+  const nome=$("nome").value.trim(), tel=$("tel").value.trim();
+  const partes=[];
+  if(st.servico) partes.push(`<b>${st.servico.nome}</b> (${st.servico.preco})`);
+  if(st.dia) partes.push(dataTxt(st.dia)+(st.hora?` às <b>${st.hora}</b>`:""));
+  $("resumo").innerHTML=partes.length?partes.join("<br>"):"Preencha as etapas acima.";
+  $("enviar").disabled=!(st.servico&&st.dia&&st.hora&&nome&&tel.replace(/\D/g,"").length>=10);
+}
+["nome","tel"].forEach(id=>$(id).addEventListener("input",atualizar));
+
+$("enviar").onclick=()=>{
+  const obs=$("obs").value.trim();
+  const msg=`Olá, Denyse! Gostaria de agendar:\n\n`+
+    `💅 Serviço: ${st.servico.nome}\n📅 Dia: ${dataTxt(st.dia)}\n⏰ Horário: ${st.hora}\n`+
+    `👤 Nome: ${$("nome").value.trim()}\n📱 WhatsApp: ${$("tel").value.trim()}`+
+    (obs?`\n📝 Obs.: ${obs}`:"");
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+</script>
+</body>
+</html>
